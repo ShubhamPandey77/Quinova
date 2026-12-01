@@ -579,24 +579,24 @@ export const testimonials = [
     result: "Stronger brand identity"
   },
   { 
-    name: "Team Nagomi",
-    company: "Nagomi",
+    name: "Akash Singh",
+    company: "Singh Medical",
     text: "Quinova helped us refine our online presence with a clean and minimal approach. Their attention to detail and timely delivery made the collaboration extremely effective.",
     rating: 5,
-    avatar: "NG",
+    avatar: "AS",
     result: "Clean & modern digital presence"
   },
   { 
-    name: "Suraj Singh",
-    company: "Tripsy Holidays",
+    name: "Saiteja",
+    company: "Midori Media Company",
     text: "Our travel website needed better structure and clarity for users. Quinova redesigned key sections and improved the overall flow, which directly helped us get more inquiries.",
     rating: 5,
     avatar: "SS",
     result: "Increase in travel inquiries"
   },
   { 
-    name: "Abdul Khan",
-    company: "TJF Digital",
+    name: "Ankit Kumar",
+    company: "Vendrax Digital",
     text: "Reliable, creative, and easy to work with. Whether it was development or design support, the team consistently delivered quality work without unnecessary back and forth.",
     rating: 5,
     avatar: "AK",
@@ -612,7 +612,7 @@ export const testimonials = [
   },
   { 
     name: "Management Team",
-    company: "Seva Shiksha",
+    company: "Edu-Intern",
     text: "They were able to clearly understand our educational objectives and translate them into a simple, user-friendly website. Communication was clear and the project was delivered on time.",
     rating: 5,
     avatar: "SS",
@@ -631,14 +631,22 @@ export const testimonials = [
 
 // Case Studies
 export const caseStudies = [
-  {
-    title: "Nagomi - Wellness & Beauty Salon",
-    client: "Nagomi",
-    result: "Premium wellness booking platform",
-    description: "Developed a sophisticated Japanese-inspired wellness sanctuary website showcasing spa, salon, and makeup services. Built with premium design aesthetics and complete service showcase.",
-    metrics: ["Service Booking System", "Premium Design", "Service Gallery", "Contact Integration"],
-    link: "https://nagomi.co.in/",
-    image: "/CaseStudy/nagomi.png"
+ {
+    title: "Singh Medicals - Medical E-commerce Platform",
+    client: "Singh Medicals",
+    result: "Complete medicine ordering & management platform",
+    description:
+      "Developed a comprehensive medical e-commerce platform designed for wholesale and retail medicine businesses. Includes an advanced medicine catalogue, PTR-based pricing, inventory management, order processing, payment integration, and shipment tracking.",
+    metrics: [
+      "Medicine Catalogue",
+      "PTR Pricing System",
+      "Inventory Management",
+      "Online Payments",
+      "Order & Shipment Tracking",
+      "Admin Dashboard"
+    ],
+    link: "https://singhmedical.in/",
+    image: "/CaseStudy/singhmedical.png"
   },
   {
     title: "Gharsingaar - Interior Design Services",
@@ -658,23 +666,37 @@ export const caseStudies = [
     link: "https://www.snifora.uk/",
     image: "/CaseStudy/snifora.png"
   },
-  {
-    title: "Tripsy Holidays - Travel Agency Platform",
-    client: "Tripsy Holidays",
-    result: "Travel booking & package platform",
-    description: "Developed a comprehensive travel booking platform with destination packages, itinerary management, and support system. Features package listings, customer testimonials, and booking forms.",
-    metrics: ["Package Listings", "Booking System", "Destination Guide", "Customer Reviews"],
-    link: "https://tripsyholidays.com/",
-    image: "/CaseStudy/tripsyholiday.png"
+   {
+    title: "Vendrax - Fashion & Lifestyle E-commerce",
+    client: "Vendrax",
+    result: "Full-featured e-commerce shopping platform",
+    description:
+      "Built a modern fashion and lifestyle e-commerce platform with a seamless shopping experience. Features include product discovery, advanced filtering, shopping cart, secure checkout, customer accounts, order management, and a powerful admin dashboard.",
+    metrics: [
+      "Product Catalogue",
+      "Advanced Search & Filters",
+      "Shopping Cart & Checkout",
+      "Customer Authentication",
+      "Order Management",
+      "Admin Analytics"
+    ],
+    link: "https://www.vendrax.in/",
+    image: "/CaseStudy/vendrax.png"
   },
   {
-    title: "Seva Shiksha - Educational Trust Platform",
-    client: "Seva Shiksha",
-    result: "Scholarship enrollment platform",
-    description: "Created an educational scholarship and enrollment platform for deserving students. Features scholarship information, university partnerships, student portal, and application system.",
-    metrics: ["Scholarship Management", "Application Portal", "Partner Universities", "Student Dashboard"],
-    link: "https://sevashiksha.in/",
-    image: "/CaseStudy/sevashiksha.png"
+    title: "Midori Media - Digital Media Platform",
+    client: "Midori Media",
+    result: "Modern digital media platform",
+    description:
+      "Developed a professional digital platform for Midori Media, combining modern design aesthetics with a responsive user experience and a strong online brand presence.",
+    metrics: [
+      "Modern UI/UX Design",
+      "Responsive Website",
+      "Brand Presentation",
+      "Service Showcase"
+    ],
+    link: "https://www.midorimediacompany.com/",
+    image: "/CaseStudy/midorimedia.png"
   },
   {
     title: 'ElectroStore - Electronics E-commerce',
@@ -771,30 +793,14 @@ export const values = [
 
 // Team
 export const team = [
-  {
-    name: "Ashish Dubey",
-    role: "🌐 Web Development",
-    image: "Ashish Quinova.jpg",
-    expertise: ["React", "Node.js", "PostgreSQL"],
-    bio: "Focused on building scalable, high-performance web platforms",
-    linkedin: "https://www.linkedin.com/in/ashish-dubey-77265222a/"
-  },
-  {
-    name: "Shubham Pandey",
-    role: "Mobile App Development",
-    image: "shubham1.png",
-    expertise: ["MongoDB", "React.js", "Generative AI"],
-    bio: "Specialist in crafting robust and intelligent mobile solutions",
-    linkedin: "https://www.linkedin.com/in/shubham-pandey-b17ab3262/"
-  },
-  {
-    name: "Priyesh Singh",
-    role: "Digital Marketing",
-    image: "Priyesh Quinova.jpg",
-    expertise: ["Python", "SEO", "Data Analytics"],
-    bio: "Driving growth through data-backed digital strategies",
-    linkedin: "https://www.linkedin.com/in/priyesh-singh-13356624b/"
-  },
+  // {
+  //   name: "Ashish Dubey",
+  //   role: "🌐 Web Development",
+  //   image: "Ashish Quinova.jpg",
+  //   expertise: ["React", "Node.js", "PostgreSQL"],
+  //   bio: "Focused on building scalable, high-performance web platforms",
+  //   linkedin: "https://www.linkedin.com/in/ashish-dubey-77265222a/"
+  // },
   {
     name: "Vinayak Singh",
     role: "Social Media Management",
@@ -813,12 +819,29 @@ export const team = [
   },
   {
     name: "Priyanshu Jaiswal",
-    role: "Content & Creative Production",
+    role: "Web Development",
     image: "Priyanshu Quinova.jpeg",
-    expertise: ["Content Writing", "Storytelling", "Creative Direction"],
-    bio: "Crafting compelling content that connects brands with audiences",
+    expertise: ["React", "Node.js", "PostgreSQL"],
+    bio: "Focused on building scalable, high-performance web platforms",
     linkedin: "https://www.linkedin.com/in/priyanshu-jaiswal-83764b227/"
-  }
+  },
+  {
+    name: "Shubham Pandey",
+    role: "Mobile App Development",
+    image: "shubham1.png",
+    expertise: ["MongoDB", "React.js", "Generative AI"],
+    bio: "Specialist in crafting robust and intelligent mobile solutions",
+    linkedin: "https://www.linkedin.com/in/shubham-pandey-b17ab3262/"
+  },
+  {
+    name: "Priyesh Singh",
+    role: "Digital Marketing",
+    image: "Priyesh Quinova.jpg",
+    expertise: ["Python", "SEO", "Data Analytics"],
+    bio: "Driving growth through data-backed digital strategies",
+    linkedin: "https://www.linkedin.com/in/priyesh-singh-13356624b/"
+  },
+  
 ];
 
 // Process Steps
