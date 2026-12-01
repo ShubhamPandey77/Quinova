@@ -305,9 +305,9 @@ function AboutUs({ navigate = () => {} }) {
 </section>
 
                 {/* Team Section - Premium */}
-                <div id="team-section" ref={(el) => (observerRefs.current[1] = el)}>
+                {/* <div id="team-section" ref={(el) => (observerRefs.current[1] = el)}>
                     <TeamSection />
-                </div>
+                </div> */}
 
                 {/* Testimonials Section - Premium */}
                 <section className="py-12 px-6 bg-gradient-to-b from-slate-50 to-white">
