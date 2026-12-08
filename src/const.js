@@ -636,14 +636,14 @@ export const caseStudies = [
     client: "Singh Medicals",
     result: "Complete medicine ordering & management platform",
     description:
-      "Developed a comprehensive medical e-commerce platform designed for wholesale and retail medicine businesses. Includes an advanced medicine catalogue, PTR-based pricing, inventory management, order processing, payment integration, and shipment tracking.",
+      "Developed a medical e-commerce platform designed for wholesale and retail medicine businesses. Includes an advanced medicine catalogue, PTR-based pricing, inventory management, order processing, payment integration, and shipment tracking.",
     metrics: [
-      "Medicine Catalogue",
-      "PTR Pricing System",
+      "Medicine Catalogue & PTR Pricing System",
+      // "PTR Pricing System",
       "Inventory Management",
-      "Online Payments",
+      "Online Payments & Admin Dashboard",
       "Order & Shipment Tracking",
-      "Admin Dashboard"
+      // "Admin Dashboard"
     ],
     link: "https://singhmedical.in/",
     image: "/CaseStudy/singhmedical.png"
@@ -673,12 +673,12 @@ export const caseStudies = [
     description:
       "Built a modern fashion and lifestyle e-commerce platform with a seamless shopping experience. Features include product discovery, advanced filtering, shopping cart, secure checkout, customer accounts, order management, and a powerful admin dashboard.",
     metrics: [
-      "Product Catalogue",
+      "Product Catalogue & Customer Authentication",
       "Advanced Search & Filters",
       "Shopping Cart & Checkout",
-      "Customer Authentication",
-      "Order Management",
-      "Admin Analytics"
+      // "Customer Authentication",
+      "Order Management & Admin Analytics",
+      // "Admin Analytics"
     ],
     link: "https://www.vendrax.in/",
     image: "/CaseStudy/vendrax.png"
