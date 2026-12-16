@@ -1,16 +1,22 @@
-# React + Vite
+# Quinova IT Solutions
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This repository is a Next.js App Router application. The existing Quinova design, routes, animations, and public assets are preserved in the React component tree while Next.js supplies routing, server-rendered metadata, sitemap/robots metadata routes, and the contact API.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Use `npm run build` for the production build and `npm run start` to serve it.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+On managed Windows devices that block Next's native SWC binary, the project scripts automatically use Next's installed WebAssembly fallback. This is local-only; Vercel/Linux uses the standard native compiler. Set `NEXT_USE_NATIVE_SWC=1` to bypass the fallback after your IT policy permits the native binary.
 
-## Expanding the ESLint configuration
+## Contact email configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Copy `.env.example` to `.env.local` and set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, and `CONTACT_EMAIL`. Keep these values in Vercel environment settings for preview and production; do not use `NEXT_PUBLIC_` variables for them. The contact route returns a safe configuration error until these variables are present.
+
+## Deployment
+
+Import this repository into Vercel with its root directory set to this project. Deploy a preview, test all routes and a real contact-email delivery, then configure `quinova.tech` and `www.quinova.tech` using the exact DNS values Vercel displays. Keep the existing Hostinger site active until the preview passes verification.

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Mail, Facebook, Instagram, Linkedin, ArrowRight, X, Phone, MapPin, CheckCircle, MessageSquareDot, Send } from 'lucide-react';
 import { socialLinks, footerCompanyInfo, footerLinks, footerContactInfo } from '../const';
 import ContactForm from '../components/ContactForm';
@@ -156,7 +156,7 @@ function Footer() {
               <ul className="space-y-3">
                 {footerLinks.company.slice(0, 4).map((link, index) => (
                   <li key={index}>
-                    <Link to={link.path} className="text-slate-400 hover:text-white transition-colors text-sm hover:translate-x-1 inline-block">
+                    <Link href={link.path} className="text-slate-400 hover:text-white transition-colors text-sm hover:translate-x-1 inline-block">
                       {link.label}
                     </Link>
                   </li>
@@ -170,7 +170,7 @@ function Footer() {
               <ul className="space-y-3">
                 {footerLinks.services.slice(0, 4).map((service, index) => (
                   <li key={index}>
-                    <Link to={service.path} className="text-slate-400 hover:text-white transition-colors text-sm hover:translate-x-1 inline-block">
+                    <Link href={service.path} className="text-slate-400 hover:text-white transition-colors text-sm hover:translate-x-1 inline-block">
                       {service.label}
                     </Link>
                   </li>
@@ -184,7 +184,7 @@ function Footer() {
               <ul className="space-y-3">
                 {footerLinks.resources.slice(0, 4).map((resource, index) => (
                   <li key={index}>
-                    <Link to={resource.path} className="text-slate-400 hover:text-white transition-colors text-sm hover:translate-x-1 inline-block">
+                    <Link href={resource.path} className="text-slate-400 hover:text-white transition-colors text-sm hover:translate-x-1 inline-block">
                       {resource.label}
                     </Link>
                   </li>
@@ -204,7 +204,7 @@ function Footer() {
               {footerLinks.legal.map((legal, index) => (
                 <Link 
                   key={index}
-                  to={legal.path}
+                  href={legal.path}
                   className="text-slate-400 hover:text-white transition-colors"
                 >
                   {legal.label}
@@ -223,7 +223,7 @@ function Footer() {
 
     {/* WhatsApp */}
     <a
-      href="https://wa.me/917991214170"
+      href="https://wa.me/916389600624"
       target="_blank"
       rel="noopener noreferrer"
       className="pointer-events-auto w-12 h-12 rounded-full bg-green-500 
@@ -236,7 +236,7 @@ function Footer() {
 
     {/* Mail */}
     <a
-      href="mailto:quinovaitsolutions@gmail.com"
+      href="mailto:solutions@quinova.tech"
       target="_blank"
       rel="noopener noreferrer"
       className="pointer-events-auto w-12 h-12 rounded-full bg-slate-800 border border-slate-700

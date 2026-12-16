@@ -2,7 +2,7 @@
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
-function BeforeAfterComparison({ beforeData, afterData }) {
+function BeforeAfterComparison() {
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {

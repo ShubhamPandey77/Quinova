@@ -1,9 +1,11 @@
 import { useState, useEffect, useRef } from "react";
-import { Link, useLocation } from "react-router-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, Mail, ArrowRight, User, Phone, DollarSign, MessageSquare, Briefcase, ChevronDown, Check, Globe, Smartphone, Video, Palette, PenTool, BarChart, Loader2, GraduationCap, BookOpen } from "lucide-react";
 import { menuItems } from "../const";
 import toast, { Toaster } from 'react-hot-toast'; // Import toast
 import LogoIcon from "@/LogoIcon";
+import { useModalFocus } from '../lib/useModalFocus';
 
 // Custom Dropdown Component
 const ServiceDropdown = ({ value, onChange, label, required, options }) => {
@@ -98,7 +100,7 @@ const ServiceDropdown = ({ value, onChange, label, required, options }) => {
 };
 
 function Navbar() {
-  const location = useLocation();
+  const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showContactForm, setShowContactForm] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -111,6 +113,7 @@ function Navbar() {
     service: "",
     budget: "",
     message: "",
+    website: "",
   });
 
 
@@ -192,6 +195,7 @@ function Navbar() {
   };
 
   const handleCloseForm = () => setShowContactForm(false);
+  useModalFocus(showContactForm, formRef, handleCloseForm);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -217,11 +221,11 @@ function Navbar() {
         service: serviceLabel,
         budget: formData.budget || "Not specified",
         message: formData.message,
-        date: new Date().toLocaleString('en-US')
+        website: formData.website,
       };
 
       // Send email using PHP script
-      const response = await fetch('/send-mail.php', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -242,6 +246,7 @@ function Navbar() {
             service: "",
             budget: "",
             message: "",
+            website: "",
           });
           
           setShowContactForm(false);
@@ -253,7 +258,7 @@ function Navbar() {
       }
     } catch (error) {
       console.error("Email sending error:", error);
-      toast.error("Oops! Something went wrong. Please try again or contact us directly at quinovaitsolutions@gmail.com");
+      toast.error("Oops! Something went wrong. Please try again or contact us directly at solutions@quinova.tech");
     } finally {
       setIsSubmitting(false);
     }
@@ -274,7 +279,7 @@ function Navbar() {
         <div className="max-w-7xl mx-auto px-2  md:px-0 py-4">
           <div className="flex items-center justify-between">
             <Link
-              to="/"
+              href="/"
               className="flex items-center gap-0 hover:opacity-80 transition-opacity"
             >
               <div className="w-16 h-14 flex items-center justify-center">
@@ -295,9 +300,9 @@ function Navbar() {
               {menuItems.map((item) => (
                 <Link
                   key={item.path}
-                  to={item.path}
+                  href={item.path}
                   className={`text-sm font-medium transition-colors ${
-                    location.pathname === item.path
+                    pathname === item.path
                       ? "text-slate-900"
                       : "text-slate-500 hover:text-slate-900"
                   }`}
@@ -327,10 +332,10 @@ function Navbar() {
               {menuItems.map((item) => (
                 <Link
                   key={item.path}
-                  to={item.path}
+                  href={item.path}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`block w-full text-left py-3 px-4 rounded-lg font-medium text-sm transition-colors ${
-                    location.pathname === item.path
+                    pathname === item.path
                       ? 'bg-slate-900 text-white shadow-md'
                       : 'text-slate-600 hover:bg-slate-100'
                   }`}
@@ -359,7 +364,10 @@ function Navbar() {
             className="absolute inset-0 bg-slate-900/60 backdrop-blur-md transition-opacity duration-300"
           ></div>
 
-          <div 
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Start your project"
             className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl h-auto relative transform transition-all duration-300 scale-100 my-auto"
             onClick={handleFormClick}
             ref={formRef}
@@ -414,6 +422,10 @@ function Navbar() {
                 {/* Right Column - Form */}
                 <div className="bg-slate-50/50 p-6 md:p-8 rounded-[2rem] border border-slate-100">
                   <form onSubmit={handleSubmit} className="space-y-5">
+                    <div className="sr-only" aria-hidden="true">
+                      <label htmlFor="navbar-website">Website</label>
+                      <input id="navbar-website" name="website" tabIndex="-1" autoComplete="off" value={formData.website} onChange={(e) => setFormData({ ...formData, website: e.target.value })} />
+                    </div>
                     {[
                       { id: "name", label: "Full Name", type: "text", placeholder: "John Doe", icon: <User className="w-4 h-4" />, required: true },
                       { id: "email", label: "Email Address", type: "email", placeholder: "john@example.com", icon: <Mail className="w-4 h-4" />, required: true },

@@ -1,8 +1,6 @@
-import {  Smartphone, Palette, MessageSquare, TrendingUp, GraduationCap, BookOpen } from "lucide-react";
-import { services as servicesData } from "../../const";
+import { BookOpen } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Globe, Zap, Film, ArrowRight } from "lucide-react";
-// import { BorderBeam } from "@/components/ui/border-beam";
 
 function ServicesSection({ navigate }) {
 
@@ -29,20 +27,6 @@ function ServicesSection({ navigate }) {
       highlight_bg: "#FEF2F2",
     },
   ];
-
-  const getIcon = (title) => {
-    switch (title) {
-      case "Website Development": return <Globe className="w-8 h-8" />;
-      case "Social Media Management": return <TrendingUp className="w-8 h-8" />;
-      case "Video Editing": return <Film className="w-8 h-8" />;
-      case "Graphic Design": return <Palette className="w-8 h-8" />;
-      case "Content Writing": return <MessageSquare className="w-8 h-8" />;
-      case "Digital Marketing": return <Zap className="w-8 h-8" />;
-      case "Android & iOS Development": return <Smartphone className="w-8 h-8" />;
-      case "Academic Projects": return <GraduationCap className="w-8 h-8" />;
-      default: return <Globe className="w-8 h-8" />;
-    }
-  };
 
   return (
     <section

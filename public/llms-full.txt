@@ -1,0 +1,22 @@
+# Quinova IT Solutions: service overview
+
+> Quinova IT Solutions works with businesses that need to establish, improve, or automate their digital operations.
+
+## Services
+
+- Website development: responsive business websites with a focus on clear information, usability, and maintainable implementation.
+- Ecommerce website development: online catalogues, product discovery, checkout-related flows, and business administration based on project requirements.
+- Custom software and web applications: tailored digital systems for specific business workflows.
+- Mobile application development: application planning and development for mobile use cases.
+- UI/UX design: interface and experience design for digital products.
+- Digital marketing and social media management: planning and content support for relevant channels.
+- Website maintenance and business automation: ongoing improvements and workflow-focused digital solutions.
+
+For scope, timing, and pricing, contact Quinova directly: [solutions@quinova.tech](mailto:solutions@quinova.tech) or [+91 63896 00624](tel:+916389600624).
+
+## Further information
+
+- [Website](https://quinova.tech/)
+- [Services](https://quinova.tech/services)
+- [Portfolio](https://quinova.tech/portfolio)
+- [Contact](https://quinova.tech/contact)

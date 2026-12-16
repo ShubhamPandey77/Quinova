@@ -5,9 +5,10 @@ import {
   Video, Palette, PenTool, BarChart, Loader2, X, GraduationCap, BookOpen 
 } from "lucide-react";
 import toast from 'react-hot-toast';
+import { useModalFocus } from '../lib/useModalFocus';
 
 // Custom Dropdown Component
-const ServiceDropdown = ({ value, onChange, label, required, options, disabled }) => {
+const ServiceDropdown = ({ value, onChange, label, required, options, disabled, id = 'contact-service' }) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -20,12 +21,13 @@ const ServiceDropdown = ({ value, onChange, label, required, options, disabled }
 
   return (
     <div className="group font-sans">
-      <label className="block text-sm font-semibold text-slate-900 mb-2 tracking-wide">
+      <label htmlFor={id} className="block text-sm font-semibold text-slate-900 mb-2 tracking-wide">
         {label}
         {required && <span className="text-slate-400 ml-1">*</span>}
       </label>
       <div className="relative" ref={dropdownRef}>
         <button
+          id={id}
           type="button"
           onClick={() => !disabled && setIsOpen(!isOpen)}
           className={`w-full px-4 py-2.5 border rounded-xl transition-all focus:outline-none duration-200 flex items-center justify-between
@@ -96,6 +98,7 @@ const ContactForm = ({
 }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const formRef = useRef(null);
+  useModalFocus(true, formRef, onClose);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -103,6 +106,7 @@ const ContactForm = ({
     service: defaultService,
     budget: "",
     message: "",
+    website: "",
   });
 
 
@@ -183,11 +187,11 @@ const ContactForm = ({
         service: serviceLabel,
         budget: formData.budget || "Not specified",
         message: formData.message,
-        date: new Date().toLocaleString('en-US')
+        website: formData.website,
       };
 
       // Send email using PHP script
-      const response = await fetch('/send-mail.php', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -212,6 +216,7 @@ const ContactForm = ({
           service: defaultService,
           budget: "",
           message: "",
+          website: "",
         });
         
         // Close modal if onClose function is provided
@@ -225,7 +230,7 @@ const ContactForm = ({
       }
     } catch (error) {
       console.error("Email sending error:", error);
-      toast.error("Oops! Something went wrong. Please try again or contact us directly at quinovaitsolutions@gmail.com");
+      toast.error("Oops! Something went wrong. Please try again or contact us directly at solutions@quinova.tech");
     } finally {
       setIsSubmitting(false);
     }
@@ -237,7 +242,10 @@ const ContactForm = ({
   };
 
   return (
-    <div 
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Contact Quinova IT Solutions"
       className={`bg-white rounded-2xl shadow-2xl w-full ${compact ? 'max-w-lg' : 'max-w-4xl'} h-auto relative transform transition-all duration-300 scale-100 font-sans`}
       onClick={handleFormClick}
       ref={formRef}
@@ -245,6 +253,7 @@ const ContactForm = ({
       {showCloseButton && onClose && (
         <button
           onClick={onClose}
+          aria-label="Close contact form"
           disabled={isSubmitting}
           className="absolute top-4 right-4 z-50 w-8 h-8 flex items-center justify-center bg-white rounded-full shadow-md hover:bg-slate-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
@@ -310,6 +319,10 @@ const ContactForm = ({
             )}
             
             <form onSubmit={handleSubmit} className="space-y-4">
+                    <div className="sr-only" aria-hidden="true">
+                      <label htmlFor="contact-website">Website</label>
+                      <input id="contact-website" name="website" tabIndex="-1" autoComplete="off" value={formData.website} onChange={(e) => setFormData({ ...formData, website: e.target.value })} />
+                    </div>
               {[
                 { 
                   id: "name", 
@@ -337,7 +350,7 @@ const ContactForm = ({
                 },
               ].map(({ id, label, type, placeholder, icon, required }) => (
                 <div key={id} className="group">
-                  <label className="block text-xs font-semibold text-slate-900 mb-1.5 tracking-wide uppercase">
+                  <label htmlFor={`contact-${id}`} className="block text-xs font-semibold text-slate-900 mb-1.5 tracking-wide uppercase">
                     {label}
                     {required && <span className="text-slate-400 ml-1">*</span>}
                   </label>
@@ -346,6 +359,8 @@ const ContactForm = ({
                       {icon}
                     </div>
                     <input
+                      id={`contact-${id}`}
+                      name={id}
                       type={type}
                       required={required}
                       value={formData[id]}
@@ -371,10 +386,12 @@ const ContactForm = ({
               />
 
               <div className="group">
-                <label className="block text-xs font-semibold text-slate-900 mb-1.5 tracking-wide uppercase">
+                <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-900 mb-1.5 tracking-wide uppercase">
                   Project Details <span className="text-slate-400 ml-1">*</span>
                 </label>
                 <textarea
+                  id="contact-message"
+                  name="message"
                   required
                   rows={compact ? 2 : 3}
                   value={formData.message}
