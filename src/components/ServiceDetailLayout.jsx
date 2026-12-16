@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
+// eslint-disable-next-line no-unused-vars
 import { motion } from 'framer-motion';
 import { 
   ChevronLeft, ArrowRight, CheckCircle, Zap, Shield, 
@@ -8,8 +9,8 @@ import {
 import ContactForm from './ContactForm';
 import BeforeAfterComparison from './BeforeAfterComparison';
 
-const ServiceDetailLayout = ({ service, icon: Icon, extraSections }) => {
-  const navigate = useNavigate();
+const ServiceDetailLayout = ({ service, extraSections }) => {
+  const router = useRouter();
   const [showContactForm, setShowContactForm] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
 
@@ -36,7 +37,7 @@ const ServiceDetailLayout = ({ service, icon: Icon, extraSections }) => {
       {/* Navigation Breadcrumb */}
       <div className="max-w-7xl mx-auto px-6 py-4">
         <button
-          onClick={() => navigate('/services')}
+          onClick={() => router.push('/services')}
           className="group flex items-center gap-2 text-slate-500 hover:text-slate-900 transition-colors"
         >
           <div className="p-2 rounded-full group-hover:bg-slate-100 transition-colors">
@@ -124,10 +125,10 @@ const ServiceDetailLayout = ({ service, icon: Icon, extraSections }) => {
           <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               {[
-                { label: 'Success Rate', value: '98%', icon: Shield },
-                { label: 'Happy Clients', value: '10+', icon: Heart },
-                { label: 'Projects Done', value: '100+', icon: Zap },
-                { label: 'Expert Team', value: '24/7', icon: Clock }
+                { label: 'Discovery', value: '01', icon: Shield },
+                { label: 'Design', value: '02', icon: Heart },
+                { label: 'Build', value: '03', icon: Zap },
+                { label: 'Review', value: '04', icon: Clock }
               ].map((stat, i) => (
                 <div key={i} className="flex flex-col items-center text-center space-y-2">
                   <stat.icon className="w-5 h-5 text-slate-400" />
@@ -331,7 +332,7 @@ const ServiceDetailLayout = ({ service, icon: Icon, extraSections }) => {
               <h2 className="text-5xl md:text-8xl font-black uppercase tracking-tight leading-[0.8] italic">
                 Ready to <br /> <span className="text-slate-200">Level Up?</span>
               </h2>
-              <p className="text-2xl text-slate-500 font-medium italic">Join 100+ businesses growing with Quinova.</p>
+              <p className="text-2xl text-slate-500 font-medium italic">Tell us what your business needs to achieve.</p>
             </div>
             <button
               onClick={() => setShowContactForm(true)}

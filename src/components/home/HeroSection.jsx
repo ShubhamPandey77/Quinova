@@ -7,7 +7,7 @@ function Word({ children, progress, range }) {
   const opacity = useTransform(progress, range, [0.2, 1]);
   return (
     <span className="relative inline-block mr-4 last:mr-0 font-sans">
-      <span className="absolute opacity-20 text-slate-900">{children}</span>
+      <span aria-hidden="true" className="absolute opacity-20 text-slate-900">{children}</span>
       <Motion.span style={{ opacity }} className="text-slate-900">
         {children}
       </Motion.span>

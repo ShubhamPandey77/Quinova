@@ -4,13 +4,13 @@ export const contactInfo = [
   {
     icon: null, 
     title: "Email Us",
-    details: ["QuinovaITSolutions@gmail.com", "solutions@quinova.tech"],
+    details: ["solutions@quinova.tech"],
     color: "from-emerald-500 to-teal-600"
   },
   {
     icon: null, 
     title: "Call Us",
-    details: ["+91 7991214170", "Mon-Sun, 9AM - 9PM ISM"],
+    details: ["+91 63896 00624", "Contact us to discuss your requirements"],
     color: "from-slate-800 to-slate-900"
   },
   {
@@ -23,10 +23,10 @@ export const contactInfo = [
 
 // Why Choose Us
 export const whyChooseUs = [
-  { icon: null, text: "1+ Years of Experience", color: "from-slate-900 to-black" },
-  { icon: null, text: "10+ Happy Clients", color: "from-slate-800 to-slate-900" },
-  { icon: null, text: "24/7 Support Available", color: "from-slate-700 to-slate-800" },
-  { icon: null, text: "98% Satisfaction Guaranteed", color: "from-slate-900 to-black" }
+  { icon: null, text: "Business-focused digital solutions", color: "from-slate-900 to-black" },
+  { icon: null, text: "Clear project discovery", color: "from-slate-800 to-slate-900" },
+  { icon: null, text: "Responsive, usable interfaces", color: "from-slate-700 to-slate-800" },
+  { icon: null, text: "Ongoing improvement support", color: "from-slate-900 to-black" }
 ];
 
 // FAQs
@@ -48,15 +48,15 @@ export const faqs = [
       },
       {
         q: "Can I see examples of your work?",
-        a: "Absolutely! We're proud of our portfolio:\n• Case Studies on Home Page\n• Testimonials from Real Clients\n• Portfolio Examples Available\n• References on Request\n• Before & After Comparisons\n\nContact us and we'll share detailed case studies relevant to your industry."
+        a: "Yes. You can explore selected work in our portfolio, including Vendrax, Singh Medicals and Snifora. Contact us to discuss examples relevant to your requirements."
       },
       {
         q: "What is your team's experience?",
-        a: "Our team brings professional and diverse expertise:\n• Certified Web Developers\n• Digital Marketing Specialists\n• Professional Video Editors\n• Award-winning Designers\n• Content Strategists\n• Project Managers\n\nEach team member is thoroughly vetted and continuously trained."
+        a: "Our team combines website, application, design and digital-content skills. We recommend an approach based on your business requirements and the project scope."
       },
       {
-        q: "Do you offer a satisfaction guarantee?",
-        a: "Yes! We're confident in our work:\n• We have 98% Client Satisfaction Rate"
+        q: "How do you keep a project on track?",
+        a: "We start with requirements, agree the scope and review work at appropriate stages. The exact process depends on the project."
       }
     ]
   },
@@ -162,10 +162,10 @@ export const socialIcons = [
 
 // Stats
 export const stats = [
-  { number: "10+", label: "Projects Completed", icon: null },
-  { number: "10+", label: "Happy Clients", icon: null },
-  { number: "1+", label: "Years Experience", icon: null },
-  { number: "98%", label: "Client Satisfaction", icon: null }
+  { number: "Web", label: "Digital experiences", icon: null },
+  { number: "Ecom", label: "Commerce solutions", icon: null },
+  { number: "Apps", label: "Custom workflows", icon: null },
+  { number: "UX", label: "Interface design", icon: null }
 ];
 
 // Services
@@ -862,9 +862,9 @@ export const menuItems = [
 
 // Social Links
 export const socialLinks = [
-  { Icon: null, link: 'https://www.facebook.com/quinova.official/', color: 'hover:bg-slate-900' },
+  { Icon: null, link: 'https://www.facebook.com/profile.php?id=61586674365553', color: 'hover:bg-slate-900' },
   { Icon: null, link: 'https://www.instagram.com/quinova.official/', color: 'hover:bg-slate-900' },
-  { Icon: null, link: 'https://www.linkedin.com/company/quinova/', color: 'hover:bg-slate-900' }
+  { Icon: null, link: 'https://www.linkedin.com/company/quinova-it-solutions/', color: 'hover:bg-slate-900' }
 ];
 
 // Testimonials for About Page
@@ -905,10 +905,10 @@ export const trustTestimonials = [
 
 // Footer Data
 export const footerCompanyInfo = {
-  name: "Quinova",
+  name: "Quinova IT Solutions",
   tagline: "IT Solutions",
-  description: "Transforming businesses through exceptional digital solutions. We combine cutting-edge technology with strategic thinking to deliver results that exceed expectations.",
-  taglineDetail: "Your trusted partner for digital transformation"
+  description: "Digital solutions for businesses that want to establish, improve or automate their online operations.",
+  taglineDetail: "Websites, applications and digital solutions"
 };
 
 export const footerLinks = {
@@ -916,7 +916,7 @@ export const footerLinks = {
     { label: "Home", path: "/", icon: null },
     { label: "Services", path: "/services", icon: null },
     { label: "About Us", path: "/about", icon: null },
-    // { label: "Portfolio", path: "/portfolio", icon: null },
+    { label: "Portfolio", path: "/portfolio", icon: null },
     // { label: "Blog", path: "/blog", icon: null },
     // { label: "Contact", path: "/contact", icon: null }
   ],
@@ -929,16 +929,15 @@ export const footerLinks = {
     { label: "Graphic Design", path: "/services" }
   ],
   resources: [
-     { label: "Privacy Policy", path: "/privacy" },
+    { label: "Privacy Policy", path: "/privacy" },
     { label: "Terms of Service", path: "/terms" },
     // { label: "Cookie Policy", path: "/cookies" },
     { label: "Refund Policy", path: "/refund" }
   ],
   legal: [
-    // { label: "Privacy Policy", path: "/privacy" },
-    // { label: "Terms of Service", path: "/terms" },
-    // { label: "Cookie Policy", path: "/cookies" },
-    // { label: "Refund Policy", path: "/refund" }
+    { label: "Privacy", path: "/privacy" },
+    { label: "Terms", path: "/terms" },
+    { label: "Refunds", path: "/refund" }
   ]
 };
 
@@ -953,14 +952,14 @@ export const footerContactInfo = [
   {
     icon: "phone",
     title: "Call Us",
-    value: "+91 7991214170",
-    subtext: "Mon-Sun, 9 AM - 9 PM ISM"
+    value: "+91 63896 00624",
+    subtext: "Discuss your requirements"
   },
   {
     icon: "email",
     title: "Email Us",
-    value: ["quinovaitsolutions@gmail.com"],
-    subtext: "Response within 24 hours"
+    value: "solutions@quinova.tech",
+    subtext: "Email us about your project"
   },
   {
     icon: "location",

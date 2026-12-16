@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion as Motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
@@ -33,10 +33,10 @@ function CaseStudiesSection({ caseStudies }) {
     }),
   };
 
-  const nextSlide = () => {
+  const nextSlide = useCallback(() => {
     setDirection(1);
     setCurrentIndex((prev) => (prev + 1) % caseStudies.length);
-  };
+  }, [caseStudies.length]);
 
   const prevSlide = () => {
     setDirection(-1);
@@ -48,7 +48,7 @@ function CaseStudiesSection({ caseStudies }) {
   useEffect(() => {
     const timer = setInterval(nextSlide, 6000);
     return () => clearInterval(timer);
-  }, [currentIndex]);
+  }, [nextSlide]);
 
   return (
     <section className="py-16 px-6 bg-white overflow-hidden relative">

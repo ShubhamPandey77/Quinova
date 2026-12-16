@@ -1,43 +1,11 @@
-import React, { useEffect, useRef, useState } from "react";
-
-import { cn } from "@/lib/utils"
-
-function MousePosition() {
-  const [mousePosition, setMousePosition] = useState({
-    x: 0,
-    y: 0,
-  })
-
-  useEffect(() => {
-    const handleMouseMove = (event) => {
-      setMousePosition({ x: event.clientX, y: event.clientY })
-    }
-
-    window.addEventListener("mousemove", handleMouseMove)
-
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove)
-    };
-  }, [])
-
-  return mousePosition
-}
+import { useEffect, useRef } from "react";
+import { cn } from "@/lib/utils";
 
 function hexToRgb(hex) {
-  hex = hex.replace("#", "")
-
-  if (hex.length === 3) {
-    hex = hex
-      .split("")
-      .map((char) => char + char)
-      .join("")
-  }
-
-  const hexInt = parseInt(hex, 16)
-  const red = (hexInt >> 16) & 255
-  const green = (hexInt >> 8) & 255
-  const blue = hexInt & 255
-  return [red, green, blue]
+  const value = hex.replace("#", "");
+  const normalized = value.length === 3 ? value.split("").map((character) => character + character).join("") : value;
+  const integer = Number.parseInt(normalized, 16);
+  return [(integer >> 16) & 255, (integer >> 8) & 255, integer & 255];
 }
 
 export const Particles = ({
@@ -52,212 +20,91 @@ export const Particles = ({
   vy = 0,
   ...props
 }) => {
-  const canvasRef = useRef(null)
-  const canvasContainerRef = useRef(null)
-  const context = useRef(null)
-  const circles = useRef([])
-  const mousePosition = MousePosition()
-  const mouse = useRef({ x: 0, y: 0 })
-  const canvasSize = useRef({ w: 0, h: 0 })
-  const dpr = typeof window !== "undefined" ? window.devicePixelRatio : 1
-  const rafID = useRef(null)
-  const resizeTimeout = useRef(null)
+  const canvasRef = useRef(null);
+  const containerRef = useRef(null);
 
   useEffect(() => {
-    if (canvasRef.current) {
-      context.current = canvasRef.current.getContext("2d")
-    }
-    initCanvas()
-    animate()
+    const canvas = canvasRef.current;
+    const container = containerRef.current;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !container || !context) return undefined;
 
-    const handleResize = () => {
-      if (resizeTimeout.current) {
-        clearTimeout(resizeTimeout.current)
-      }
-      resizeTimeout.current = setTimeout(() => {
-        initCanvas()
-      }, 200)
-    }
+    const rgb = hexToRgb(color);
+    const mouse = { x: 0, y: 0 };
+    const dimensions = { width: 0, height: 0, dpr: window.devicePixelRatio || 1 };
+    let animationFrame;
+    let resizeTimer;
+    let circles = [];
 
-    window.addEventListener("resize", handleResize)
+    const createCircle = () => ({
+      x: Math.floor(Math.random() * dimensions.width),
+      y: Math.floor(Math.random() * dimensions.height),
+      translateX: 0,
+      translateY: 0,
+      size: Math.floor(Math.random() * 2) + size,
+      alpha: 0,
+      targetAlpha: Number.parseFloat((Math.random() * 0.6 + 0.1).toFixed(1)),
+      dx: (Math.random() - 0.5) * 0.1,
+      dy: (Math.random() - 0.5) * 0.1,
+      magnetism: 0.1 + Math.random() * 4,
+    });
 
-    return () => {
-      if (rafID.current != null) {
-        window.cancelAnimationFrame(rafID.current)
-      }
-      if (resizeTimeout.current) {
-        clearTimeout(resizeTimeout.current)
-      }
-      window.removeEventListener("resize", handleResize)
+    const clear = () => context.clearRect(0, 0, dimensions.width, dimensions.height);
+    const draw = (circle) => {
+      context.save();
+      context.translate(circle.translateX, circle.translateY);
+      context.beginPath();
+      context.arc(circle.x, circle.y, circle.size, 0, 2 * Math.PI);
+      context.fillStyle = `rgba(${rgb.join(", ")}, ${circle.alpha})`;
+      context.fill();
+      context.restore();
     };
-  }, [color])
-
-  useEffect(() => {
-    onMouseMove()
-  }, [mousePosition.x, mousePosition.y])
-
-  useEffect(() => {
-    initCanvas()
-  }, [refresh])
-
-  const initCanvas = () => {
-    resizeCanvas()
-    drawParticles()
-  }
-
-  const onMouseMove = () => {
-    if (canvasRef.current) {
-      const rect = canvasRef.current.getBoundingClientRect()
-      const { w, h } = canvasSize.current
-      const x = mousePosition.x - rect.left - w / 2
-      const y = mousePosition.y - rect.top - h / 2
-      const inside = x < w / 2 && x > -w / 2 && y < h / 2 && y > -h / 2
-      if (inside) {
-        mouse.current.x = x
-        mouse.current.y = y
+    const remap = (value) => Math.max(0, value / 20);
+    const resize = () => {
+      dimensions.width = container.offsetWidth;
+      dimensions.height = container.offsetHeight;
+      canvas.width = dimensions.width * dimensions.dpr;
+      canvas.height = dimensions.height * dimensions.dpr;
+      canvas.style.width = `${dimensions.width}px`;
+      canvas.style.height = `${dimensions.height}px`;
+      context.setTransform(dimensions.dpr, 0, 0, dimensions.dpr, 0, 0);
+      circles = Array.from({ length: quantity }, createCircle);
+    };
+    const animate = () => {
+      clear();
+      circles.forEach((circle, index) => {
+        const edgeDistance = Math.min(circle.x + circle.translateX - circle.size, dimensions.width - circle.x - circle.translateX - circle.size, circle.y + circle.translateY - circle.size, dimensions.height - circle.y - circle.translateY - circle.size);
+        circle.alpha = Math.min(circle.targetAlpha, circle.targetAlpha * remap(edgeDistance));
+        circle.x += circle.dx + vx;
+        circle.y += circle.dy + vy;
+        circle.translateX += (mouse.x / (staticity / circle.magnetism) - circle.translateX) / ease;
+        circle.translateY += (mouse.y / (staticity / circle.magnetism) - circle.translateY) / ease;
+        if (circle.x < -circle.size || circle.x > dimensions.width + circle.size || circle.y < -circle.size || circle.y > dimensions.height + circle.size) circles[index] = createCircle();
+        draw(circles[index]);
+      });
+      animationFrame = window.requestAnimationFrame(animate);
+    };
+    const moveMouse = (event) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = event.clientX - rect.left - dimensions.width / 2;
+      const y = event.clientY - rect.top - dimensions.height / 2;
+      if (x < dimensions.width / 2 && x > -dimensions.width / 2 && y < dimensions.height / 2 && y > -dimensions.height / 2) {
+        mouse.x = x;
+        mouse.y = y;
       }
-    }
-  }
+    };
+    const handleResize = () => { window.clearTimeout(resizeTimer); resizeTimer = window.setTimeout(resize, 200); };
+    resize();
+    animate();
+    window.addEventListener("resize", handleResize);
+    window.addEventListener("mousemove", moveMouse, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(animationFrame);
+      window.clearTimeout(resizeTimer);
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("mousemove", moveMouse);
+    };
+  }, [color, ease, quantity, refresh, size, staticity, vx, vy]);
 
-  const resizeCanvas = () => {
-    if (canvasContainerRef.current && canvasRef.current && context.current) {
-      canvasSize.current.w = canvasContainerRef.current.offsetWidth
-      canvasSize.current.h = canvasContainerRef.current.offsetHeight
-
-      canvasRef.current.width = canvasSize.current.w * dpr
-      canvasRef.current.height = canvasSize.current.h * dpr
-      canvasRef.current.style.width = `${canvasSize.current.w}px`
-      canvasRef.current.style.height = `${canvasSize.current.h}px`
-      context.current.scale(dpr, dpr)
-
-      // Clear existing particles and create new ones with exact quantity
-      circles.current = []
-      for (let i = 0; i < quantity; i++) {
-        const circle = circleParams()
-        drawCircle(circle)
-      }
-    }
-  }
-
-  const circleParams = () => {
-    const x = Math.floor(Math.random() * canvasSize.current.w)
-    const y = Math.floor(Math.random() * canvasSize.current.h)
-    const translateX = 0
-    const translateY = 0
-    const pSize = Math.floor(Math.random() * 2) + size
-    const alpha = 0
-    const targetAlpha = parseFloat((Math.random() * 0.6 + 0.1).toFixed(1))
-    const dx = (Math.random() - 0.5) * 0.1
-    const dy = (Math.random() - 0.5) * 0.1
-    const magnetism = 0.1 + Math.random() * 4
-    return {
-      x,
-      y,
-      translateX,
-      translateY,
-      size: pSize,
-      alpha,
-      targetAlpha,
-      dx,
-      dy,
-      magnetism,
-    }
-  }
-
-  const rgb = hexToRgb(color)
-
-  const drawCircle = (circle, update = false) => {
-    if (context.current) {
-      const { x, y, translateX, translateY, size, alpha } = circle
-      context.current.translate(translateX, translateY)
-      context.current.beginPath()
-      context.current.arc(x, y, size, 0, 2 * Math.PI)
-      context.current.fillStyle = `rgba(${rgb.join(", ")}, ${alpha})`
-      context.current.fill()
-      context.current.setTransform(dpr, 0, 0, dpr, 0, 0)
-
-      if (!update) {
-        circles.current.push(circle)
-      }
-    }
-  }
-
-  const clearContext = () => {
-    if (context.current) {
-      context.current.clearRect(0, 0, canvasSize.current.w, canvasSize.current.h)
-    }
-  }
-
-  const drawParticles = () => {
-    clearContext()
-    const particleCount = quantity
-    for (let i = 0; i < particleCount; i++) {
-      const circle = circleParams()
-      drawCircle(circle)
-    }
-  }
-
-  const remapValue = (value, start1, end1, start2, end2) => {
-    const remapped =
-      ((value - start1) * (end2 - start2)) / (end1 - start1) + start2
-    return remapped > 0 ? remapped : 0
-  }
-
-  const animate = () => {
-    clearContext()
-    circles.current.forEach((circle, i) => {
-      // Handle the alpha value
-      const edge = [
-        circle.x + circle.translateX - circle.size, // distance from left edge
-        canvasSize.current.w - circle.x - circle.translateX - circle.size, // distance from right edge
-        circle.y + circle.translateY - circle.size, // distance from top edge
-        canvasSize.current.h - circle.y - circle.translateY - circle.size, // distance from bottom edge
-      ]
-      const closestEdge = edge.reduce((a, b) => Math.min(a, b))
-      const remapClosestEdge = parseFloat(remapValue(closestEdge, 0, 20, 0, 1).toFixed(2))
-      if (remapClosestEdge > 1) {
-        circle.alpha += 0.02
-        if (circle.alpha > circle.targetAlpha) {
-          circle.alpha = circle.targetAlpha
-        }
-      } else {
-        circle.alpha = circle.targetAlpha * remapClosestEdge
-      }
-      circle.x += circle.dx + vx
-      circle.y += circle.dy + vy
-      circle.translateX +=
-        (mouse.current.x / (staticity / circle.magnetism) - circle.translateX) /
-        ease
-      circle.translateY +=
-        (mouse.current.y / (staticity / circle.magnetism) - circle.translateY) /
-        ease
-
-      drawCircle(circle, true)
-
-      // circle gets out of the canvas
-      if (
-        circle.x < -circle.size ||
-        circle.x > canvasSize.current.w + circle.size ||
-        circle.y < -circle.size ||
-        circle.y > canvasSize.current.h + circle.size
-      ) {
-        // remove the circle from the array
-        circles.current.splice(i, 1)
-        // create a new circle
-        const newCircle = circleParams()
-        drawCircle(newCircle)
-      }
-    })
-    rafID.current = window.requestAnimationFrame(animate)
-  }
-
-  return (
-    <div
-      className={cn("pointer-events-none", className)}
-      ref={canvasContainerRef}
-      aria-hidden="true"
-      {...props}>
-      <canvas ref={canvasRef} className="size-full" />
-    </div>
-  );
-}
+  return <div className={cn("pointer-events-none", className)} ref={containerRef} aria-hidden="true" {...props}><canvas ref={canvasRef} className="size-full" /></div>;
+};

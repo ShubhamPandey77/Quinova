@@ -1,36 +1,29 @@
 function TrustSection() {
   const trustPoints = [
     {
-      title: "Certified Professionals",
-      desc: "Expert team with proven expertise"
+      title: "Requirements-led approach",
+      desc: "We start by understanding the business need and project scope."
     },
     {
       title: "Transparent Communication",
       desc: "Clear updates throughout your project"
     },
     {
-      title: "On-Time Delivery",
-      desc: "10+ projects completed on schedule"
+      title: "Practical delivery planning",
+      desc: "Scope, priorities and review points are agreed for each project."
     },
     {
-      title: "24/7 Support",
-      desc: "Always here when you need us"
+      title: "Ongoing support options",
+      desc: "Maintenance and improvements can be discussed after launch."
     },
     {
-      title: "Results-Driven",
-      desc: "Every action backed by data and ROI"
+      title: "Useful digital products",
+      desc: "We focus on clear, usable solutions for real business workflows."
     },
     {
-      title: "Satisfaction Guarantee",
-      desc: "98% client satisfaction"
+      title: "Transparent communication",
+      desc: "Project decisions and next steps are kept clear."
     }
-  ];
-
-  const stats = [
-    { label: 'Projects Completed', number: '10+' },
-    { label: 'Happy Clients', number: '98%' },
-    { label: 'Years of Experience', number: '1+' },
-    // Add more stats as needed
   ];
 
   return (
@@ -40,40 +33,20 @@ function TrustSection() {
           <div className="inline-flex items-center gap-3 mb-4">
             <div className="w-12 h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent"></div>
             <span className="text-base font-semibold text-slate-600 tracking-normal">
-              PROVEN EXCELLENCE
+              HOW WE WORK
             </span>
             <div className="w-12 h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent"></div>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
-            Trusted By Industry Leaders
+            Built Around Your Requirements
           </h2>
                               <div className="w-20 h-1 bg-gray-600 mx-auto rounded-full mb-4"></div>
 
           <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-            Our team has delivered exceptional results for clients across various industries.
+            Quinova helps businesses plan and develop digital solutions that fit their requirements.
           </p>
         </div>
         
-
-        {/* Stats Bar - Premium */}
-                        <section className="relative mt-10 px-6 mb-20">
-                            <div className="max-w-7xl mx-auto">
-                                <div className="bg-gradient-to-r from-white to-slate-50 rounded-2xl shadow-2xl p-8 border border-slate-100">
-                                    <div className="grid md:grid-cols-3 gap-8">
-                                        {stats.map((stat, index) => (
-                                            <div key={index} className="text-center group">
-                                                <div className="text-5xl font-bold text-slate-900 mb-2 relative">
-                                                    {stat.number}
-                                                    {/* <div className="absolute -top-2 -right-2 w-3 h-3 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div> */}
-                                                </div>
-                                                <div className="text-sm text-slate-600 font-medium tracking-wide">{stat.label}</div>
-                                                <div className="h-0.5 w-20 bg-gradient-to-r from-transparent  via-slate-200 to-transparent mx-auto mt-3 group-hover:w-16 transition-all duration-300"></div>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            </div>
-                        </section>
 
         <div className="max-w-4xl mx-auto">
           <h3 className="text-2xl font-bold text-slate-900 mb-6 text-center">Why Companies Choose Quinova</h3>
